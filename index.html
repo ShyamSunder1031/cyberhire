@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberHire — Cybersecurity Jobs, Updated Daily</title>
+  <meta name="description" content="Browse the latest cybersecurity job postings — SOC Analyst, VAPT, Penetration Tester, Security Engineer roles updated daily."/>
+  <link rel="stylesheet" href="src/styles/main.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">CYBER<span class="logo-accent">HIRE</span></span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#jobs">Jobs</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/yourusername/cybersec-jobboard" target="_blank" class="nav-github">⭐ GitHub</a>
+      </nav>
+    </div>
+    <div class="scan-line"></div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">// Updated Daily — <span id="last-updated"></span></div>
+      <h1 class="hero-title">
+        Find Your<br/>
+        <span class="glitch" data-text="Cybersecurity">Cybersecurity</span><br/>
+        Role.
+      </h1>
+      <p class="hero-sub">Curated job listings for SOC Analysts, VAPT Engineers, Pentesters &amp; Security Researchers. No noise. Just roles.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="total-jobs">0</span><span class="stat-label">Active Jobs</span></div>
+        <div class="stat-divider">|</div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Categories</span></div>
+        <div class="stat-divider">|</div>
+        <div class="stat"><span class="stat-num">Daily</span><span class="stat-label">Updates</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH + FILTER -->
+  <section class="controls" id="jobs">
+    <div class="container">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search roles, companies, skills..." />
+        <button class="clear-btn" id="clearSearch">✕</button>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All <span class="filter-count" id="count-all">0</span></button>
+        <button class="filter-btn" data-filter="soc">SOC Analyst <span class="filter-count" id="count-soc">0</span></button>
+        <button class="filter-btn" data-filter="vapt">VAPT / Pentest <span class="filter-count" id="count-vapt">0</span></button>
+        <button class="filter-btn" data-filter="engineer">Security Eng <span class="filter-count" id="count-engineer">0</span></button>
+        <button class="filter-btn" data-filter="cloud">Cloud Security <span class="filter-count" id="count-cloud">0</span></button>
+        <button class="filter-btn" data-filter="grc">GRC / Compliance <span class="filter-count" id="count-grc">0</span></button>
+      </div>
+      <div class="sort-row">
+        <label>Sort by:</label>
+        <select id="sortSelect">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="company">Company A–Z</option>
+        </select>
+        <span class="results-label">Showing <strong id="results-count">0</strong> jobs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOB LISTINGS -->
+  <main class="job-grid container" id="jobGrid">
+    <!-- Populated by JS -->
+  </main>
+
+  <div class="no-results hidden" id="noResults">
+    <span class="no-results-icon">// 404</span>
+    <p>No jobs found. Try a different filter or search term.</p>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <h2 class="section-title">// About CyberHire</h2>
+      <p>CyberHire is an open-source cybersecurity job board built for freshers and professionals hunting for security roles in India and globally. Job data is sourced from LinkedIn, Naukri, and company career pages — updated daily via script.</p>
+      <p>Built by <strong>Shyam Sunder E V</strong> — B.E. CSE (Cyber Security), Paavai College of Engineering. <a href="https://github.com/yourusername" target="_blank">GitHub ↗</a></p>
+      <div class="contribute-box">
+        <span>// Want to add a job listing?</span>
+        <a href="https://github.com/yourusername/cybersec-jobboard/issues" target="_blank" class="cta-btn">Submit via GitHub Issues ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>CyberHire © 2025 · Open Source · <a href="https://github.com/yourusername/cybersec-jobboard" target="_blank">View on GitHub</a></p>
+      <p class="footer-sub">Data sourced from public job boards. Not affiliated with any employer.</p>
+    </div>
+  </footer>
+
+  <script src="src/data/jobs.js"></script>
+  <script src="src/components/app.js"></script>
+</body>
+</html>
